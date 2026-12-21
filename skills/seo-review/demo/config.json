@@ -1,0 +1,42 @@
+{
+  "property": "https://demo.example/",
+  "country": "ALL",
+  "device": "ALL",
+  "search_type": "web",
+  "final": true,
+  "periods": [
+    [
+      "2026-09-07",
+      "2026-09-13"
+    ],
+    [
+      "2026-09-14",
+      "2026-09-20"
+    ],
+    [
+      "2026-09-21",
+      "2026-09-27"
+    ]
+  ],
+  "brands": [
+    "星河",
+    "starshop"
+  ],
+  "exclude": [
+    "星河灣"
+  ],
+  "groups": {
+    "文章": "/blog/",
+    "商店": "/shop/"
+  },
+  "cutoff": "2026-09-01",
+  "min_impressions": 500,
+  "min_gain": 100,
+  "growth": 0.5,
+  "min_clicks": 20,
+  "drop": 0.2,
+  "home": "https://demo.example/",
+  "title_limit": 30,
+  "description_limit": 80,
+  "expected_products": 2
+}

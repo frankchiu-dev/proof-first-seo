@@ -1,0 +1,3 @@
+﻿page,image,status,loaded
+https://demo.example/blog/a,https://demo.example/a.jpg,200,yes
+https://demo.example/shop/b,https://demo.example/b.jpg,404,no

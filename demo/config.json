@@ -37,5 +37,6 @@
   "drop": 0.2,
   "home": "https://demo.example/",
   "title_limit": 30,
-  "description_limit": 80
+  "description_limit": 80,
+  "expected_products": 2
 }

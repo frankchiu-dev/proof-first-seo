@@ -1,0 +1,3 @@
+﻿page,image,status,loaded,狀態
+https://demo.example/blog/a,https://demo.example/a.jpg,200,yes,已載入
+https://demo.example/shop/b,https://demo.example/b.jpg,404,no,失效候選

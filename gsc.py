@@ -1,5 +1,5 @@
 """Optional read-only Search Console adapter with a local stdio MCP interface."""
-import argparse,json,csv,time,shutil,os
+import argparse,json,csv,time,shutil,os,sys
 from urllib.parse import quote,urlsplit
 from pathlib import Path
 from datetime import date, timedelta
@@ -12,14 +12,21 @@ class Search:
  def __init__(self,c,session=None):
   self.c=c;self.prop=c['property']
   if session is None:
-   import google.auth
+   try:import google.auth
+   except ImportError:raise SystemExit('工具未連接，缺少 google-auth。請依 04_操作指令.md 安裝或改用 CSV。')
    from google.auth.transport.requests import AuthorizedSession
-   cred,_=google.auth.default(scopes=[SCOPE])
+   try:cred,_=google.auth.default(scopes=[SCOPE])
+   except google.auth.exceptions.DefaultCredentialsError:raise SystemExit('工具未連接，找不到可用的 ADC。無法查 GSC，請設定唯讀身分或提供匯出檔。')
    session=AuthorizedSession(cred)
   self.session=session
   self.base='https://www.googleapis.com/webmasters/v3/sites/'+quote(self.prop,safe='')
  def call(self,url,data=None):
-  r=self.session.request('POST' if data else 'GET',url,json=data,timeout=45,allow_redirects=False)
+  try:r=self.session.request('POST' if data else 'GET',url,json=data,timeout=45,allow_redirects=False)
+  except Exception as e:
+   raise ValueError('查詢失敗，沒有可分析的 GSC 回應。請核對網路及授權，不要把失敗當成零。'+type(e).__name__) from None
+  if r.status_code!=200:
+   label='權限不足或配額受限' if r.status_code in (401,403) else '查詢失敗'
+   print(label,'HTTP',r.status_code,'無法取得該批 GSC 資料。請核對唯讀權限、資源和配額，勿以 0 代替。',file=sys.stderr)
   check(r.status_code==200,'GSC HTTP '+str(r.status_code)+'，核對站台、權限、參數與配額')
   return r.json()
  def identity(self):
@@ -65,6 +72,8 @@ def pull(inp,out,mode,days=0,session=None):
   if p.exists():shutil.copyfile(p,out/p.name)
  c['coverage']='Google 僅回傳部分明細；未顯示列不補零'
  (out/'config.json').write_text(json.dumps(c,ensure_ascii=False,indent=2),encoding='utf8')
+ if mode!='inspect':
+  write(out,'scope','period start end property country device search_type filters truncated',[[p,*span,c['property'],c['country'],c['device'],c['search_type'],'ALL','no'] for p,span in zip(['before','after'],c['periods'][-2:])])
  if mode=='inspect':
   urls=list(dict.fromkeys(r['page'] for r in read(inp,'urls','page')))
   check(0<len(urls)<=100,'此工具每批限 1～100 筆')

@@ -1,0 +1,7 @@
+﻿page,expected,declared,intended,robots,googlebot,header
+https://demo.example/,https://demo.example/,https://demo.example/,yes,index,,
+https://demo.example/blog/a,https://demo.example/blog/a,https://demo.example/blog/a,yes,index,,
+https://demo.example/shop/b,https://demo.example/shop/b,https://demo.example/shop/b,yes,index,,
+https://demo.example/blog/d,https://demo.example/blog/d,https://demo.example/blog/d,yes,noindex,,
+https://demo.example/e,https://demo.example/e,https://demo.example/f,yes,index,,
+https://demo.example/f,https://demo.example/f,https://demo.example/f,yes,index,,

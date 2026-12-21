@@ -1,0 +1,2 @@
+﻿來源,首次,終點,最終,路徑,狀態
+https://demo.example/old,301,https://demo.example/missing,404,/old → /missing,轉址後失效

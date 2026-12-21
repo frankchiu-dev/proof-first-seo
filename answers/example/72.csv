@@ -1,0 +1,7 @@
+﻿page,expected,declared,intended,robots,googlebot,header,狀態
+https://demo.example/,https://demo.example/,https://demo.example/,yes,index,,,未見明確衝突
+https://demo.example/blog/a,https://demo.example/blog/a,https://demo.example/blog/a,yes,index,,,未見明確衝突
+https://demo.example/shop/b,https://demo.example/shop/b,https://demo.example/shop/b,yes,index,,,未見明確衝突
+https://demo.example/blog/d,https://demo.example/blog/d,https://demo.example/blog/d,yes,noindex,,,預定收錄但有禁止訊號，核對適用對象
+https://demo.example/e,https://demo.example/e,https://demo.example/f,yes,index,,,未見明確衝突
+https://demo.example/f,https://demo.example/f,https://demo.example/f,yes,index,,,未見明確衝突

@@ -1,4 +1,5 @@
 """SEO Agent Starter Kit. Offline analysis; no network access."""
+import checks,evidence
 import argparse,csv,json,html,math,sys,re,hashlib,os
 from pathlib import Path
 from datetime import datetime,date,timedelta
@@ -7,6 +8,7 @@ from collections import Counter,defaultdict
 ROOT=Path(__file__).resolve().parent
 TITLES=json.loads((ROOT/'titles.json').read_text(encoding='utf-8-sig'))
 GROUPS={'traffic':'01 05 06 07 08 09','keywords':'11 12 13 15 16','monitor':'03 27 28 29','site':'31 34 37 38 45','inspection':'33','ai':'48'}
+GROUPS.update(checks.GROUPS)
 ALIASES={'query':'熱門查詢|查詢|查詢字詞|top queries|queries','page':'網頁|熱門網頁|網址|top pages|pages|url','device':'裝置|devices','country':'國家/地區|國家／地區|國家|countries','clicks':'點擊|點擊次數|點擊總數|總點擊次數|total clicks','impressions':'曝光|曝光次數|曝光總數|總曝光次數|total impressions','position':'平均排名|排名|average position'}
 def check(ok,s):
  if not ok:raise ValueError(s)
@@ -19,12 +21,12 @@ def number(s,pos=False):
  x=float(s);check(math.isfinite(x) and (x>=1 if pos else x.is_integer()),'數值超出範圍 '+s)
  return x if pos else int(x)
 def ratio(a,b):return round(100*a/b,3) if b else '無法計算'
-def read(d,name,keys=''):
+def read(d,name,keys='',raw=False):
  p=d/(name+'.csv')
  check(p.is_file(),'缺少 '+p.name)
  with p.open(encoding='utf-8-sig',newline='') as f:
   r=csv.DictReader(f);h=[cell(k).lower() for k in (r.fieldnames or [])]
-  h=[next((k for k,v in ALIASES.items() if col in v.split('|')),col) for col in h]
+  h=[next((k for k,v in ALIASES.items() if col in v.split('|')),col) if col not in keys.split() else col for col in h]
   check(len(h)==len(set(h)) and set(keys.split())<=set(h),p.name+' 欄名重複或缺少 '+str(set(keys.split())-set(h)))
   r.fieldnames=h;out=[]
   for j,a in enumerate(r,2):
@@ -32,7 +34,7 @@ def read(d,name,keys=''):
    a={k:v.strip() for k,v in a.items()}
    try:
     for k in ('clicks','impressions','position'):
-     if k in a and (k!='position' or a[k]):a[k]=number(a[k],k=='position')
+     if not raw and k in a and (k!='position' or a[k]):a[k]=number(a[k],k=='position')
    except ValueError as e:raise ValueError(f'{p.name} 第 {j} 列 {e}')
    out.append(a)
   return out
@@ -52,7 +54,7 @@ def index(rows,key):
   k=tuple(r[s] for s in key.split());check(all(k) and k not in a,'索引重複或空白 '+str(k))
   a[k]=r
  return a
-def run(d,c,n):
+def run(d,c,n,omit_extra=False):
  res=[]
  def add(**kw):res.append(kw)
  def rows(name,keys=''):return read(d,name,keys)
@@ -73,13 +75,20 @@ def run(d,c,n):
  if n in ['37','45']:check(rows('render' if n=='37' else 'meta'),'未取得頁面內容')
  if n=='38':check(c.get('home'),'需要 home 首頁網址')
  if n=='38' and 'parsed' in c:check(c['parsed']>0,'沒有成功解析的頁面')
+ if n in ['31','38','65','66','67','68','69','73']:
+  for row in rows('links','source target'):
+   check(row['source'] and row['target'],'links.csv 來源或目的網址空白')
+ if n in checks.SPEC:
+  if n in ['53','55','57','59','63','64']:validate(c,2)
+  if n in ['56','60','61']:validate(c,1)
+  return checks.analysis(n,c,lambda f,cols:read(d,f,cols,raw=n=='54'),index,ratio)
  if n not in GROUPS['site'].split()+['33']:validate(c,3 if n=='29' else 1 if n in '06 07 08 09 11 12 13'.split() else 2)
  if n in ['01','05']:
   x,y=[single(t+'_total')['clicks'] for t in ('before','after')]
   add(維度='全站',項目='報表總計',前期=x,本期=y,差額=y-x)
   for key in (['country'] if n=='05' else ['page','query','device']):
    b,a=diff(key);add(維度=key,項目='總計減明細（勿跨維度相加）',前期=x-b,本期=y-a,差額=y-a-x+b)
-  if n=='01' and all((d/(t+'_pairs.csv')).exists() for t in ['before','after']):
+  if not omit_extra and n=='01' and all((d/(t+'_pairs.csv')).exists() for t in ['before','after']):
    pair=[index(rows(t+'_pairs','page query clicks impressions'),'page query') for t in ['before','after']]
    falling={r['項目'] for r in res if r['維度']=='page' and isinstance(r['差額'],int) and r['差額']<0}
    for key in sorted(set(pair[0])|set(pair[1])):
@@ -128,7 +137,7 @@ def run(d,c,n):
    if n=='15' and q in b:continue
    if n=='16' and (old==None or (old and (delta<c['min_gain'] or delta<=c['growth']*old))):continue
    add(查詢=q,曝光=i,點擊=x,平均排名=p,前曝光=old if old!=None else '',增加=delta,增幅百分比=ratio(delta,old) if old else '',狀態='前期零，另列' if n=='16' and old==0 else '符合')
-  if n in ['11','12'] and (d/'after_pairs.csv').exists():
+  if not omit_extra and n in ['11','12'] and (d/'after_pairs.csv').exists():
    targets=rows('after_pairs','query page impressions')
    for r in res:r['可見對應頁']=' | '.join(v['page'] for v in sorted(targets,key=lambda x:-x['impressions']) if v['query']==r['查詢']) or '明細未含此詞'
  elif n=='03':
@@ -146,7 +155,7 @@ def run(d,c,n):
    p=[z.get(k,{}).get('position','') for z in data];x,y=p[-2:];ok=all(p)
    status='缺值待查' if not ok else '可比較' if n=='27' else ('警報' if x<=10<y else '未觸發') if n=='28' else ('連續下降' if p[0]<x<y else '未連降')
    add(網址=k[0],查詢=k[1],各期排名=' → '.join(str(v or '?') for v in p),前期=x,本期=y,排名差=round(y-x,4) if x and y else '',各期曝光=' → '.join(str(z.get(k,{}).get('impressions','?')) for z in data),狀態=status)
-  if n=='27' and all((d/(t+'_query.csv')).exists() for t in times):
+  if not omit_extra and n=='27' and all((d/(t+'_query.csv')).exists() for t in times):
    tables=[table('query',t) for t in times]
    for r in res:r['全站同詞排名']=' → '.join(str(tab.get(r['查詢'],{}).get('position','') or '?') for tab in tables)
  elif n=='48':
@@ -161,7 +170,7 @@ def run(d,c,n):
   refs=rows('links','source target anchor area') if n=='31' else [{'target':u} for (u,) in index(rows('urls','page'),'page')]
   for ref in refs:
    u=urldefrag(ref['target'])[0];v=data.get((u,),{});st=v.get('status','');err=v.get('error','未測')
-   tag='待查' if err or not st else '正常' if st.startswith('2') else '轉址' if st.startswith('3') else '失效候選' if st in ['404','410'] else '待查'
+   tag=checks.http_tag(v)
    add(來源=ref.get('source',''),錨文字=ref.get('anchor',''),位置=ref.get('area',''),網址=u,首次回應=st,狀態=tag,目的地=v.get('final_url',''),最終回應=v.get('final_status',st),錯誤=err)
   for tag,z in Counter(r['狀態'] for r in res).items():add(網址='小計',狀態=tag,筆數=z)
  elif n=='37':
@@ -197,19 +206,33 @@ def run(d,c,n):
 
 def safe(x):
  return "'"+x if isinstance(x,str) and x.lstrip().startswith(('=','+','-','@','\t','\r')) else x
-def export(out,c,results,excel):
+def export(out,c,results,excel,log):
  esc=lambda v:html.escape(str(v))
  parts=['''<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEO 檢測結果</title><style>body{font:16px/1.6 system-ui,sans-serif;margin:3vw;color:#122757}section{overflow:auto;max-height:65vh}table{border-collapse:collapse;width:100%}td,th{padding:9px 12px;border-bottom:1px solid #dae6ef;text-align:left;white-space:nowrap}th{position:sticky;top:0;background:#122757;color:white}tr:nth-child(even){background:#edf7fc}a{color:#125783;display:inline-block;margin:5px 12px 5px 0}h2{border-left:5px solid #2ea9df;padding-left:12px}pre{white-space:pre-wrap}</style><h1>SEO Agent 檢測結果</h1>''',
  '<p>'+esc(c.get('property',''))+'　'+esc(c.get('periods',[]))+'</p><p>比較只涵蓋輸入明細。缺列不補零，網站結果只涵蓋取得的頁面。排名差為本期減前期，正值表示退步。百分比欄的 2 代表 2%。</p>',
  '<details><summary>輸入條件與資料限制</summary><pre>'+esc(json.dumps(c,ensure_ascii=False,indent=2))+'</pre></details>']
  if c.get('warnings') or c.get('coverage'):
   parts+=['<p><b>資料範圍</b> '+esc(c.get('coverage',''))+' '+esc(' / '.join(c.get('warnings',[])[:8]))+'</p>']
+ info=['<h2>資料檢查</h2><a href="evidence.csv">完整檢查紀錄 CSV</a>']
+ for n,r in log.items():
+  if r['執行']!='已計算':
+   info.append('<details open><summary><b>'+esc(n+' '+r['檢測']+' ｜ '+r['執行']+' · '+r['狀態'])+'</b></summary>'+''.join('<div>'+esc(k)+'　'+esc(r[k])+'</div>' for k in ('已取得','證據與缺口','不能回答','補齊方式'))+'</details>')
+ parts[1:1]=info
  parts+=['<a href="#s'+n+'">'+n+' '+esc(TITLES[n])+'</a>' for n in results]
  if excel:
   import openpyxl as xl
   from openpyxl.styles import PatternFill,Font
   from openpyxl.utils import get_column_letter as col
   book=xl.Workbook();book.remove(book.active)
+ records_log=list(log.values())
+ with (out/'evidence.csv').open('x',encoding='utf-8-sig',newline='') as f:
+  writer=csv.writer(f);writer.writerow(records_log[0])
+  for rec in records_log:writer.writerow([safe(v) for v in rec.values()])
+ if excel:
+  guard=book.create_sheet('資料檢查');guard.append(list(records_log[0]))
+  for rec in records_log:guard.append([safe(v) for v in rec.values()])
+  guard.freeze_panes='C2'
+  for j,w in enumerate([9,34,16,12,55,65,48,65],1):guard.column_dimensions[col(j)].width=w
  for n,records in results.items():
   parts+=['<h2 id="s'+n+'">'+n+'　'+esc(TITLES[n])+'</h2>']
   a=records or [{'結果':'未找到符合條件的列，請對照輸入範圍'}];keys=list(dict.fromkeys(k for r in a for k in r))
@@ -240,19 +263,27 @@ def main():
  p.add_argument('--data',type=Path,default=ROOT/'demo');p.add_argument('--only',default='all');p.add_argument('--out',type=Path)
  p.add_argument('--xlsx',action='store_true');p.add_argument('--verify',action='store_true');p.add_argument('--watch',type=Path)
  a=p.parse_args();d=a.data
- cfg=json.loads((d/'config.json').read_text(encoding='utf-8-sig'))
+ err=''
+ try:
+  cfg=json.loads((d/'config.json').read_text(encoding='utf-8-sig'))
+  check(isinstance(cfg,dict),'設定必須是物件')
+ except (ValueError,OSError) as e:cfg={};err='無法讀取 config.json，請用 prepare.py 建立設定。'+str(e)
  ns=sorted(TITLES) if a.only=='all' else GROUPS.get(a.only,a.only).replace(',',' ').split()
  check(ns and set(ns)<=set(TITLES),'--only 請用兩位編號或群組代號')
- if (d/'INCOMPLETE').exists():raise ValueError('取數尚未完成，勿使用此目錄')
- results={n:run(d,cfg,n) for n in ns}
+ if not a.verify and d.resolve()!= (ROOT/'demo').resolve() and cfg.get('property')=='https://demo.example/':
+  print('目前使用練習網站設定，請勿當作正式成效。')
+ results,log=evidence.assess(d,cfg,list(dict.fromkeys(ns)),TITLES,read,run,err)
+ stopped=set(ns)-results.keys()
+ if stopped:print('未完成項目',','.join(sorted(stopped)),'；無法繼續提供這些項目的結論。',flush=True)
  if a.verify:
   expected=json.loads((ROOT/'answers'/'expected.json').read_text(encoding='utf-8-sig'))
-  for n in ns:check(results[n]==expected[n],'範例答案不符 '+n)
-  print('PASS',len(ns),'checks')
+  for n in results:check(results[n]==expected[n],'範例答案不符 '+n)
+  if not stopped:print('PASS',len(ns),'checks')
  out=a.out or Path.cwd()/('report_'+datetime.now().strftime('%Y%m%d_%H%M%S_%f'))
  out.mkdir(parents=True,exist_ok=False)
- export(out,cfg,results,a.xlsx)
- sources={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in d.iterdir() if p.suffix in ('.csv','.json')}
+ (out/'evidence.json').write_text(json.dumps(log,ensure_ascii=False,indent=2),encoding='utf8')
+ export(out,cfg,results,a.xlsx,log)
+ sources={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in d.iterdir() if p.is_file() and p.name in {'config.json','sources.json','scope.csv','before_pairs.csv','after_pairs.csv','before_query.csv','after_query.csv'}|{f+'.csv' for n in ns for f in checks.needs(n)}} if d.is_dir() else {}
  (out/'inputs.json').write_text(json.dumps({'config':cfg,'files':sources},ensure_ascii=False,indent=2),encoding='utf8')
  if a.watch:
   a.watch.mkdir(exist_ok=True,parents=True);alerts=[]
@@ -265,8 +296,11 @@ def main():
     except FileExistsError:continue
     alerts.append(n+' '+json.dumps(r,ensure_ascii=False))
   note='\n'.join(alerts) or '本次無新增警報'
+  if any(log[k]['執行']!='已計算' for k in log if k in ['03','28']):note='部分監測未能確認，請查看 evidence.csv。\n'+'\n'.join(alerts)
   (out/'alerts.txt').write_text(note,encoding='utf8');print(note)
- print('完成',len(ns),'項', (out/'report.html').resolve())
+ print('資料檢查紀錄', (out/'evidence.csv').resolve())
+ print('已計算',len(results),'項，停止',len(stopped),'項', (out/'report.html').resolve())
+ if stopped:sys.exit(2)
 if __name__=='__main__':
  try:main()
  except (OSError,ValueError,KeyError,ImportError) as e:sys.exit('未完成，請檢查輸入或套件：'+str(e))

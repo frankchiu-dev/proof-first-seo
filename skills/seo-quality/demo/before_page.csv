@@ -1,0 +1,5 @@
+﻿page,clicks,impressions,position
+https://demo.example/,100,1000,5
+https://demo.example/blog/a,200,1000,5
+https://demo.example/shop/b,70,1000,5
+https://demo.example/blog/d,30,1000,5

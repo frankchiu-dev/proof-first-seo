@@ -1,0 +1,9 @@
+﻿page,status,final_url,error,final_status,path
+https://demo.example/,200,https://demo.example/,,200,https://demo.example/
+https://demo.example/blog/a,200,https://demo.example/blog/a,,200,https://demo.example/blog/a
+https://demo.example/shop/b,200,https://demo.example/shop/b,,200,https://demo.example/shop/b
+https://demo.example/blog/d,200,https://demo.example/blog/d,,200,https://demo.example/blog/d
+https://demo.example/e,200,https://demo.example/e,,200,https://demo.example/e
+https://demo.example/f,200,https://demo.example/f,,200,https://demo.example/f
+https://demo.example/missing,404,https://demo.example/missing,,404,https://demo.example/missing
+https://demo.example/old,301,https://demo.example/missing,,404,/old → /missing

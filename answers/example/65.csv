@@ -1,0 +1,7 @@
+﻿網址,深度,路徑
+https://demo.example/,0,https://demo.example/
+https://demo.example/blog/a,1,https://demo.example/ → https://demo.example/blog/a
+https://demo.example/shop/b,2,https://demo.example/ → https://demo.example/blog/a → https://demo.example/shop/b
+https://demo.example/blog/d,未抵達,
+https://demo.example/e,未抵達,
+https://demo.example/f,未抵達,

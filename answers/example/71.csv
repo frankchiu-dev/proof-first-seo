@@ -1,0 +1,7 @@
+﻿網址,預期,宣告,Google,宣告檢查,索引檢查
+https://demo.example/,https://demo.example/,https://demo.example/,https://demo.example/,符合,符合
+https://demo.example/blog/a,https://demo.example/blog/a,https://demo.example/blog/a,https://demo.example/blog/a,符合,符合
+https://demo.example/shop/b,https://demo.example/shop/b,https://demo.example/shop/b,https://demo.example/shop/b,符合,符合
+https://demo.example/blog/d,https://demo.example/blog/d,https://demo.example/blog/d,,符合,缺值待查
+https://demo.example/e,https://demo.example/e,https://demo.example/f,https://demo.example/e,不同,符合
+https://demo.example/f,https://demo.example/f,https://demo.example/f,https://demo.example/f,符合,符合
