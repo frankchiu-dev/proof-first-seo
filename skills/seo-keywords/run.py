@@ -210,7 +210,7 @@ def export(out,c,results,excel,log,partial):
  tables={**results,**{'partial_'+n:v for n,v in partial.items()}}
  titles={**TITLES,**{'partial_'+n:'部分成果 · '+TITLES[n] for n in partial}}
  esc=lambda v:html.escape(str(v))
- parts=['''<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEO 檢測結果</title><style>body{font:16px/1.6 system-ui,sans-serif;margin:3vw;color:#122757}section{overflow:auto;max-height:65vh}table{border-collapse:collapse;width:100%}td,th{padding:9px 12px;border-bottom:1px solid #dae6ef;text-align:left;white-space:nowrap}th{position:sticky;top:0;background:#122757;color:white}tr:nth-child(even){background:#edf7fc}a{color:#125783;display:inline-block;margin:5px 12px 5px 0}h2{border-left:5px solid #2ea9df;padding-left:12px}pre{white-space:pre-wrap}</style><h1>SEO Agent 檢測結果</h1>''',
+ parts=['''<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEO 檢測結果</title><style>body{overflow-wrap:anywhere;font:16px/1.6 system-ui,sans-serif;margin:3vw;color:#122757}section{overflow:auto;max-height:65vh}table{border-collapse:collapse;width:100%}td,th{padding:9px 12px;border-bottom:1px solid #dae6ef;text-align:left;white-space:nowrap}th{position:sticky;top:0;background:#122757;color:white}tr:nth-child(even){background:#edf7fc}a{color:#125783;display:inline-block;margin:5px 12px 5px 0}h2{border-left:5px solid #2ea9df;padding-left:12px}pre{white-space:pre-wrap}</style><h1>SEO Agent 檢測結果</h1>''',
  '<p>'+esc(c.get('property',''))+'　'+esc(c.get('periods',[]))+'</p><p>比較只涵蓋輸入明細。缺列不補零，網站結果只涵蓋取得的頁面。排名差為本期減前期，正值表示退步。百分比欄的 2 代表 2%。</p>',
  '<details><summary>輸入條件與資料限制</summary><pre>'+esc(json.dumps(c,ensure_ascii=False,indent=2))+'</pre></details>']
  if c.get('warnings') or c.get('coverage'):
@@ -218,7 +218,7 @@ def export(out,c,results,excel,log,partial):
  info=['<h2>資料檢查</h2><a href="evidence.csv">完整檢查紀錄 CSV</a>']
  for n,r in log.items():
   if r['執行']!='已計算':
-   info.append('<details open><summary><b>'+esc(n+' '+r['檢測']+' ｜ '+r['執行']+' · '+r['狀態'])+'</b></summary>'+''.join('<div>'+esc(k)+'　'+esc(r[k])+'</div>' for k in ('本次成果','已取得','證據與缺口','不能回答','補齊方式'))+'</details>')
+   info.append('<details open><summary><b>'+esc(n+' '+r['檢測']+' ｜ '+r['執行']+' · '+r['狀態'])+'</b></summary>'+''.join('<div>'+esc(k)+'　'+esc(r[k])+'</div>' for k in ('本次成果','已取得','證據與缺口','不能回答','補齊方式','選用補充') if r[k])+'</details>')
    if n not in results:
     name='required_'+n+'.csv'
     with (out/name).open('x',encoding='utf-8-sig',newline='') as f:
@@ -244,7 +244,7 @@ def export(out,c,results,excel,log,partial):
   guard=book.create_sheet('資料檢查');guard.append(list(records_log[0]))
   for rec in records_log:guard.append([safe(v) for v in rec.values()])
   guard.freeze_panes='C2'
-  for j,w in enumerate([9,34,16,14,55,65,48,44,65],1):guard.column_dimensions[col(j)].width=w
+  for j,w in enumerate([9,34,16,14,55,65,48,44,85,75],1):guard.column_dimensions[col(j)].width=w
  for n,records in tables.items():
   parts+=['<h2 id="s'+n+'">'+n+'　'+esc(titles[n])+'</h2>']
   a=records or [{'結果':'未找到符合條件的列，請對照輸入範圍'}];keys=list(dict.fromkeys(k for r in a for k in r))

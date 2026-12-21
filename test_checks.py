@@ -37,6 +37,8 @@ class Tests(unittest.TestCase):
                     p.write_bytes(src)
                     self.assertNotIn(n, rows)
                     self.assertIn(p.name, log[n]['證據與缺口'])
+                    self.assertIn(p.name, log[n]['補齊方式'])
+                    self.assertIn('補上後可', log[n]['補齊方式'])
                     self.assertIn(log[n]['執行'], ('待補件','部分完成'))
 
     def test_independent(self):
@@ -107,6 +109,32 @@ class Tests(unittest.TestCase):
                 _,log=evidence.assess(self.d,self.c,['38'],run.TITLES,run.read,run.run,partial=parts)
             self.assertEqual(log['38']['執行'],'部分完成')
             self.assertEqual(any(r['來源']=='links.csv' for r in parts['38']),state=='partial')
+
+    def test_recommendations(self):
+        _,log=self.assess('09','11','28','38','71')
+        self.assertIn('2 列',log['09']['證據與缺口'])
+        self.assertIn('租屋整理',log['11']['選用補充'])
+        self.assertIn('/blog/d',log['71']['補齊方式'])
+        self.assertEqual(log['38']['補齊方式'],'無須補件')
+        self.assertFalse(log['28']['選用補充'])
+        (self.d/'before_pairs.csv').unlink()
+        _,log=self.assess('28')
+        msg=log['28']['補齊方式']
+        for part in ('前期','before_pairs.csv','position','GSC','前十'):
+            self.assertIn(part,msg)
+        self.assertNotIn('after_pairs.csv',msg)
+
+    def test_recommend_column(self):
+        (self.d/'links.csv').write_text('source,target,anchor\na,b,x\n',encoding='utf8')
+        _,log=self.assess('38')
+        self.assertIn('links.csv（area）',log['38']['補齊方式'])
+        self.assertNotIn('urls.csv',log['38']['補齊方式'])
+
+    def test_no_spurious_config(self):
+        (self.d/'scope.csv').unlink()
+        _,log=self.assess('13')
+        self.assertNotIn('config.json',log['13']['補齊方式'])
+        self.assertIn('scope.csv',log['13']['選用補充'])
 
     def test_archives(self):
         for key in run.GROUPS:
