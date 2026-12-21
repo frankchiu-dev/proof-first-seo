@@ -1,0 +1,7 @@
+﻿網址,連入來源頁數,正文來源頁數,首頁距離,首頁可達,狀態,來源
+https://demo.example/,0,0,0,是,首頁,
+https://demo.example/blog/a,1,0,1,是,僅模板,https://demo.example/
+https://demo.example/shop/b,1,1,2,是,可抵達,https://demo.example/blog/a
+https://demo.example/blog/d,0,0,未抵達,否,零連入候選,
+https://demo.example/e,1,1,未抵達,否,首頁走不到,https://demo.example/f
+https://demo.example/f,1,1,未抵達,否,首頁走不到,https://demo.example/e

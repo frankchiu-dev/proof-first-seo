@@ -1,0 +1,13 @@
+﻿網址,欄位,內容,字數,狀態
+https://demo.example/,title,首頁,2,通過
+https://demo.example/blog/a,title,教學,2,重複
+https://demo.example/shop/b,title,商品,2,通過
+https://demo.example/blog/d,title,教學,2,重複
+https://demo.example/e,title,專題一,3,通過
+https://demo.example/f,title,專題二,3,通過
+https://demo.example/,description,說明0,3,通過
+https://demo.example/blog/a,description,說明1,3,通過
+https://demo.example/shop/b,description,說明2,3,通過
+https://demo.example/blog/d,description,,0,缺漏
+https://demo.example/e,description,說明4,3,通過
+https://demo.example/f,description,說明5,3,通過

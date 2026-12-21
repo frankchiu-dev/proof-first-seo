@@ -1,0 +1,8 @@
+﻿網址,分類,點擊,發布日,命中,頁數
+https://demo.example/blog/a,文章,140,,文章,
+https://demo.example/,未分類,95,,,
+https://demo.example/shop/b,商店,90,,商店,
+https://demo.example/blog/d,文章,25,,文章,
+小計,文章,165,,,2
+小計,未分類,95,,,1
+小計,商店,90,,,1

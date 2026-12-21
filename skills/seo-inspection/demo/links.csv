@@ -1,0 +1,6 @@
+﻿source,target,anchor,area
+https://demo.example/,https://demo.example/blog/a,教學,nav
+https://demo.example/blog/a,https://demo.example/shop/b,商品,article
+https://demo.example/e,https://demo.example/f,專題二,article
+https://demo.example/f,https://demo.example/e,專題一,article
+https://demo.example/blog/a,https://demo.example/missing,舊活動,article

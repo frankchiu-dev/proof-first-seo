@@ -1,0 +1,69 @@
+{
+  "config": {
+    "property": "https://demo.example/",
+    "country": "ALL",
+    "device": "ALL",
+    "search_type": "web",
+    "final": true,
+    "periods": [
+      [
+        "2026-09-07",
+        "2026-09-13"
+      ],
+      [
+        "2026-09-14",
+        "2026-09-20"
+      ],
+      [
+        "2026-09-21",
+        "2026-09-27"
+      ]
+    ],
+    "brands": [
+      "星河",
+      "starshop"
+    ],
+    "exclude": [
+      "星河灣"
+    ],
+    "groups": {
+      "文章": "/blog/",
+      "商店": "/shop/"
+    },
+    "cutoff": "2026-09-01",
+    "min_impressions": 500,
+    "min_gain": 100,
+    "growth": 0.5,
+    "min_clicks": 20,
+    "drop": 0.2,
+    "home": "https://demo.example/",
+    "title_limit": 30,
+    "description_limit": 80
+  },
+  "files": {
+    "after_ai.csv": "99ab94e195e27102c77ccdbb3c812e3224d111c4c413831ee95ebd6b0bac2ad7",
+    "after_country.csv": "41ba86d9eb81d0653285bdceba5b867bbf3b68494ebb3d5c5c2f8cc42463c343",
+    "after_device.csv": "72c2485296e36d3d7d5bd52e432390c9d4a26b082f71265f1087de0b7cca4b93",
+    "after_page.csv": "046d224b47e0d3b1df4c6f147713d39ca51098424a11275dbba032abc7da0e24",
+    "after_pairs.csv": "ced8c3315d96ebcb6e37830a1902350a34788aeedf0c3bb7d2c1059d3d761f84",
+    "after_query.csv": "4bf408ca1b500b972ad8432c4171157a4e36d52d2eaa5f0098536dc8af6b5646",
+    "after_total.csv": "66e6584471de029a6277af8aebba08391362df83bf270b3dcda724289e8f2173",
+    "before_ai.csv": "312574ba8bd7f24f49f656e4cf68d74e122b354d6c37054a53cb930b9c2b957e",
+    "before_country.csv": "e52cd01f91507e7b6fbe674e0c9720b030b441ae12be8e9e84f6d1aaced21003",
+    "before_device.csv": "2ce4f76e1b09d6b24cb1382feef4c6887ba515034bbe4af98214146316027c26",
+    "before_page.csv": "a7e5eda670e5b736eb09911516ff210a14e9eba6d9a173068dbca27686312e45",
+    "before_pairs.csv": "533dbe4af9c907b1146a67b5748be70665ff7c3808e571734002df7443a404e9",
+    "before_query.csv": "ee7d052d82b3750d79600b7b73593bd90d65565b9b59a5939f9e16310577c042",
+    "before_total.csv": "c11147e4cbb364159ab16349c0a37f6485a209b1d9d0a118f36eddb54f3988ab",
+    "config.json": "9a298a0e181cc4e267321648bd97f880900f531d151036c4b88361ccee364df3",
+    "http.csv": "d9c3ad6b153bb7e31a7e9899faaf49e46ae0efdeea37d2d6905b7fea15ed7b2f",
+    "inspection.csv": "3e418a6d4785573f836e422ededa303fda28fa5d4d37cbbb59ff6d3d227128ec",
+    "links.csv": "e951c65fb257251c620120a6410c76f4298905bf2c510997f6fe3b5fcd674700",
+    "meta.csv": "a11c92c7c86171cce35f15b57c6051f7dc330b0d58870bf169ab665994a7e896",
+    "older_pairs.csv": "d9ec88286af2bff3193df25c8942d0d648c15dae76fb9266b4621ab26b3e6bd5",
+    "published.csv": "e93e26948155d3ccf554c103d6c9c2f9d68ad97f3677ca97b98ed3059734db44",
+    "render.csv": "70ad933a755d4a67b3de66785cb8465830b4d2a8717c850a5e3b1abc05824f41",
+    "targets.csv": "76d64c2167b0f0727e2961def2e1c4c45f8a9f16b6ff22dd2c8f843295daa0a5",
+    "urls.csv": "76de2940b918072f6d06a5bab912043ec92e7fd93f87e938cb5df2bab5ff823f"
+  }
+}

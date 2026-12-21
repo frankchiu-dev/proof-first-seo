@@ -1,0 +1,7 @@
+﻿page,verdict,coverage,lastcrawl,canonical,error
+https://demo.example/,PASS,已收錄,2026-09-19,https://demo.example/,
+https://demo.example/blog/a,PASS,已收錄,2026-09-19,https://demo.example/blog/a,
+https://demo.example/shop/b,PASS,已收錄,2026-09-19,https://demo.example/shop/b,
+https://demo.example/blog/d,NEUTRAL,已發現，尚未建立索引,,,
+https://demo.example/e,PASS,已收錄,2026-09-19,https://demo.example/e,
+https://demo.example/f,PASS,已收錄,2026-09-19,https://demo.example/f,

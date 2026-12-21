@@ -1,0 +1,238 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEO 檢測結果</title><style>body{font:16px/1.6 system-ui,sans-serif;margin:3vw;color:#122757}section{overflow:auto;max-height:65vh}table{border-collapse:collapse;width:100%}td,th{padding:9px 12px;border-bottom:1px solid #dae6ef;text-align:left;white-space:nowrap}th{position:sticky;top:0;background:#122757;color:white}tr:nth-child(even){background:#edf7fc}a{color:#125783;display:inline-block;margin:5px 12px 5px 0}h2{border-left:5px solid #2ea9df;padding-left:12px}pre{white-space:pre-wrap}</style><h1>SEO Agent 檢測結果</h1>
+<p>https://demo.example/　[[&#x27;2026-09-07&#x27;, &#x27;2026-09-13&#x27;], [&#x27;2026-09-14&#x27;, &#x27;2026-09-20&#x27;], [&#x27;2026-09-21&#x27;, &#x27;2026-09-27&#x27;]]</p><p>比較只涵蓋輸入明細。缺列不補零，網站結果只涵蓋取得的頁面。排名差為本期減前期，正值表示退步。百分比欄的 2 代表 2%。</p>
+<details><summary>輸入條件與資料限制</summary><pre>{
+  &quot;property&quot;: &quot;https://demo.example/&quot;,
+  &quot;country&quot;: &quot;ALL&quot;,
+  &quot;device&quot;: &quot;ALL&quot;,
+  &quot;search_type&quot;: &quot;web&quot;,
+  &quot;final&quot;: true,
+  &quot;periods&quot;: [
+    [
+      &quot;2026-09-07&quot;,
+      &quot;2026-09-13&quot;
+    ],
+    [
+      &quot;2026-09-14&quot;,
+      &quot;2026-09-20&quot;
+    ],
+    [
+      &quot;2026-09-21&quot;,
+      &quot;2026-09-27&quot;
+    ]
+  ],
+  &quot;brands&quot;: [
+    &quot;星河&quot;,
+    &quot;starshop&quot;
+  ],
+  &quot;exclude&quot;: [
+    &quot;星河灣&quot;
+  ],
+  &quot;groups&quot;: {
+    &quot;文章&quot;: &quot;/blog/&quot;,
+    &quot;商店&quot;: &quot;/shop/&quot;
+  },
+  &quot;cutoff&quot;: &quot;2026-09-01&quot;,
+  &quot;min_impressions&quot;: 500,
+  &quot;min_gain&quot;: 100,
+  &quot;growth&quot;: 0.5,
+  &quot;min_clicks&quot;: 20,
+  &quot;drop&quot;: 0.2,
+  &quot;home&quot;: &quot;https://demo.example/&quot;,
+  &quot;title_limit&quot;: 30,
+  &quot;description_limit&quot;: 80
+}</pre></details>
+<a href="#s01">01 SEO 流量下降偵探</a>
+<a href="#s03">03 SEO 異常自動警報</a>
+<a href="#s05">05 不同國家流量診斷</a>
+<a href="#s06">06 品牌與非品牌流量拆解</a>
+<a href="#s07">07 網站分類流量分析</a>
+<a href="#s08">08 流量集中度風險檢查</a>
+<a href="#s09">09 新文章與舊文章成效拆解</a>
+<a href="#s11">11 平均排名 11～20 的關鍵字</a>
+<a href="#s12">12 平均排名 4～10 的關鍵字</a>
+<a href="#s13">13 高曝光零點擊關鍵字</a>
+<a href="#s15">15 本期新出現的搜尋詞</a>
+<a href="#s16">16 搜尋曝光快速成長詞</a>
+<a href="#s27">27 文章核心詞排名監控</a>
+<a href="#s28">28 掉出前十名自動通知</a>
+<a href="#s29">29 排名持續下降偵測</a>
+<a href="#s31">31 網站失效連結掃描器</a>
+<a href="#s33">33 Google 收錄狀態批次檢查</a>
+<a href="#s34">34 Sitemap 健檢</a>
+<a href="#s37">37 JavaScript 渲染差異檢查</a>
+<a href="#s38">38 孤兒頁面搜尋器</a>
+<a href="#s45">45 SEO 標題與摘要批次健檢</a>
+<a href="#s48">48 Google AI 搜尋流量追蹤</a>
+<h2 id="s01">01　SEO 流量下降偵探</h2>
+<section><table><thead><tr><th>維度</th><th>項目</th><th>前期</th><th>本期</th><th>差額</th><th>前曝光</th><th>後曝光</th><th>前CTR百分比</th><th>後CTR百分比</th></tr></thead><tbody>
+<tr><td>全站</td><td>報表總計</td><td>400</td><td>350</td><td>-50</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>page</td><td>https://demo.example/blog/a</td><td>200</td><td>140</td><td>-60</td><td>1000</td><td>1000</td><td>20.0</td><td>14.0</td></tr>
+<tr><td>page</td><td>https://demo.example/</td><td>100</td><td>95</td><td>-5</td><td>1000</td><td>1000</td><td>10.0</td><td>9.5</td></tr>
+<tr><td>page</td><td>https://demo.example/blog/d</td><td>30</td><td>25</td><td>-5</td><td>1000</td><td>1000</td><td>3.0</td><td>2.5</td></tr>
+<tr><td>page</td><td>https://demo.example/shop/b</td><td>70</td><td>90</td><td>20</td><td>1000</td><td>1000</td><td>7.0</td><td>9.0</td></tr>
+<tr><td>page</td><td>總計減明細（勿跨維度相加）</td><td>0</td><td>0</td><td>0</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>query</td><td>收納教學</td><td>100</td><td>80</td><td>-20</td><td>700</td><td>1200</td><td>14.286</td><td>6.667</td></tr>
+<tr><td>query</td><td>星河</td><td>110</td><td>90</td><td>-20</td><td>500</td><td>500</td><td>22.0</td><td>18.0</td></tr>
+<tr><td>query</td><td>租屋整理</td><td>0</td><td>0</td><td>0</td><td>550</td><td>550</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>query</td><td>收納箱</td><td>120</td><td>130</td><td>10</td><td>800</td><td>800</td><td>15.0</td><td>16.25</td></tr>
+<tr><td>query</td><td>星河灣</td><td>20</td><td></td><td>僅單期</td><td>350</td><td></td><td>5.714</td><td></td></tr>
+<tr><td>query</td><td>衣物分類</td><td></td><td>20</td><td>僅單期</td><td></td><td>350</td><td></td><td>5.714</td></tr>
+<tr><td>query</td><td>總計減明細（勿跨維度相加）</td><td>50</td><td>30</td><td>-20</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>device</td><td>DESKTOP</td><td>260</td><td>220</td><td>-40</td><td>3000</td><td>3000</td><td>8.667</td><td>7.333</td></tr>
+<tr><td>device</td><td>MOBILE</td><td>140</td><td>130</td><td>-10</td><td>1000</td><td>1000</td><td>14.0</td><td>13.0</td></tr>
+<tr><td>device</td><td>總計減明細（勿跨維度相加）</td><td>0</td><td>0</td><td>0</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>下降頁的可見查詢</td><td>https://demo.example/blog/a | 收納教學</td><td>75</td><td>55</td><td>-20</td><td></td><td></td><td></td><td></td></tr>
+</tbody></table></section><a href="01.csv">完整 CSV（17 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s03">03　SEO 異常自動警報</h2>
+<section><table><thead><tr><th>網址</th><th>前期</th><th>本期</th><th>跌幅百分比</th><th>狀態</th></tr></thead><tbody>
+<tr><td>https://demo.example/</td><td>100</td><td>95</td><td>5.0</td><td>未觸發</td></tr>
+<tr><td>https://demo.example/blog/a</td><td>200</td><td>140</td><td>30.0</td><td>警報</td></tr>
+<tr><td>https://demo.example/blog/d</td><td>30</td><td>25</td><td>16.667</td><td>未觸發</td></tr>
+<tr><td>https://demo.example/shop/b</td><td>70</td><td>90</td><td>-28.571</td><td>未觸發</td></tr>
+</tbody></table></section><a href="03.csv">完整 CSV（4 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s05">05　不同國家流量診斷</h2>
+<section><table><thead><tr><th>維度</th><th>項目</th><th>前期</th><th>本期</th><th>差額</th><th>前曝光</th><th>後曝光</th><th>前CTR百分比</th><th>後CTR百分比</th></tr></thead><tbody>
+<tr><td>全站</td><td>報表總計</td><td>400</td><td>350</td><td>-50</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>country</td><td>twn</td><td>300</td><td>240</td><td>-60</td><td>3000</td><td>3000</td><td>10.0</td><td>8.0</td></tr>
+<tr><td>country</td><td>jpn</td><td>100</td><td>110</td><td>10</td><td>1000</td><td>1000</td><td>10.0</td><td>11.0</td></tr>
+<tr><td>country</td><td>總計減明細（勿跨維度相加）</td><td>0</td><td>0</td><td>0</td><td></td><td></td><td></td><td></td></tr>
+</tbody></table></section><a href="05.csv">完整 CSV（4 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s06">06　品牌與非品牌流量拆解</h2>
+<section><table><thead><tr><th>查詢</th><th>組別</th><th>命中</th><th>排除</th><th>點擊</th></tr></thead><tbody>
+<tr><td>星河</td><td>品牌</td><td>星河</td><td></td><td>90</td></tr>
+<tr><td>收納教學</td><td>其他可見</td><td></td><td></td><td>80</td></tr>
+<tr><td>收納箱</td><td>其他可見</td><td></td><td></td><td>130</td></tr>
+<tr><td>租屋整理</td><td>其他可見</td><td></td><td></td><td>0</td></tr>
+<tr><td>衣物分類</td><td>其他可見</td><td></td><td></td><td>20</td></tr>
+<tr><td>小計</td><td>品牌</td><td></td><td></td><td>90</td></tr>
+<tr><td>小計</td><td>其他可見</td><td></td><td></td><td>230</td></tr>
+<tr><td>總計減明細</td><td>未分類差額</td><td></td><td></td><td>30</td></tr>
+</tbody></table></section><a href="06.csv">完整 CSV（8 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s07">07　網站分類流量分析</h2>
+<section><table><thead><tr><th>網址</th><th>分類</th><th>點擊</th><th>發布日</th><th>命中</th><th>頁數</th></tr></thead><tbody>
+<tr><td>https://demo.example/blog/a</td><td>文章</td><td>140</td><td></td><td>文章</td><td></td></tr>
+<tr><td>https://demo.example/</td><td>未分類</td><td>95</td><td></td><td></td><td></td></tr>
+<tr><td>https://demo.example/shop/b</td><td>商店</td><td>90</td><td></td><td>商店</td><td></td></tr>
+<tr><td>https://demo.example/blog/d</td><td>文章</td><td>25</td><td></td><td>文章</td><td></td></tr>
+<tr><td>小計</td><td>文章</td><td>165</td><td></td><td></td><td>2</td></tr>
+<tr><td>小計</td><td>未分類</td><td>95</td><td></td><td></td><td>1</td></tr>
+<tr><td>小計</td><td>商店</td><td>90</td><td></td><td></td><td>1</td></tr>
+</tbody></table></section><a href="07.csv">完整 CSV（7 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s08">08　流量集中度風險檢查</h2>
+<section><table><thead><tr><th>網址</th><th>分類</th><th>點擊</th><th>發布日</th><th>命中</th><th>清單總計</th><th>占比百分比</th></tr></thead><tbody>
+<tr><td>https://demo.example/blog/a</td><td>排名 1</td><td>140</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>https://demo.example/</td><td>排名 2</td><td>95</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>https://demo.example/shop/b</td><td>排名 3</td><td>90</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>https://demo.example/blog/d</td><td>排名 4</td><td>25</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>前 10 頁</td><td>有效頁數 4</td><td>350</td><td></td><td></td><td>350</td><td>100.0</td></tr>
+<tr><td>前 20 頁</td><td>有效頁數 4</td><td>350</td><td></td><td></td><td>350</td><td>100.0</td></tr>
+<tr><td>前 50 頁</td><td>有效頁數 4</td><td>350</td><td></td><td></td><td>350</td><td>100.0</td></tr>
+</tbody></table></section><a href="08.csv">完整 CSV（7 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s09">09　新文章與舊文章成效拆解</h2>
+<section><table><thead><tr><th>網址</th><th>分類</th><th>點擊</th><th>發布日</th><th>命中</th><th>期間上線天數</th><th>頁數</th></tr></thead><tbody>
+<tr><td>https://demo.example/blog/a</td><td>舊文</td><td>140</td><td>2025-11-12</td><td></td><td>7</td><td></td></tr>
+<tr><td>https://demo.example/</td><td>日期不明</td><td>95</td><td></td><td></td><td>不明</td><td></td></tr>
+<tr><td>https://demo.example/shop/b</td><td>日期不明</td><td>90</td><td></td><td></td><td>不明</td><td></td></tr>
+<tr><td>https://demo.example/blog/d</td><td>新文</td><td>25</td><td>2026-09-02</td><td></td><td>7</td><td></td></tr>
+<tr><td>小計</td><td>舊文</td><td>140</td><td></td><td></td><td></td><td>1</td></tr>
+<tr><td>小計</td><td>日期不明</td><td>185</td><td></td><td></td><td></td><td>2</td></tr>
+<tr><td>小計</td><td>新文</td><td>25</td><td></td><td></td><td></td><td>1</td></tr>
+</tbody></table></section><a href="09.csv">完整 CSV（7 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s11">11　平均排名 11～20 的關鍵字</h2>
+<section><table><thead><tr><th>查詢</th><th>曝光</th><th>點擊</th><th>平均排名</th><th>前曝光</th><th>增加</th><th>增幅百分比</th><th>狀態</th><th>可見對應頁</th></tr></thead><tbody>
+<tr><td>收納教學</td><td>1200</td><td>80</td><td>12.0</td><td></td><td></td><td></td><td>符合</td><td>https://demo.example/blog/a</td></tr>
+<tr><td>租屋整理</td><td>550</td><td>0</td><td>18.0</td><td></td><td></td><td></td><td>符合</td><td>明細未含此詞</td></tr>
+</tbody></table></section><a href="11.csv">完整 CSV（2 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s12">12　平均排名 4～10 的關鍵字</h2>
+<section><table><thead><tr><th>查詢</th><th>曝光</th><th>點擊</th><th>平均排名</th><th>前曝光</th><th>增加</th><th>增幅百分比</th><th>狀態</th><th>可見對應頁</th></tr></thead><tbody>
+<tr><td>收納箱</td><td>800</td><td>130</td><td>6.0</td><td></td><td></td><td></td><td>符合</td><td>https://demo.example/shop/b</td></tr>
+</tbody></table></section><a href="12.csv">完整 CSV（1 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s13">13　高曝光零點擊關鍵字</h2>
+<section><table><thead><tr><th>查詢</th><th>曝光</th><th>點擊</th><th>平均排名</th><th>前曝光</th><th>增加</th><th>增幅百分比</th><th>狀態</th></tr></thead><tbody>
+<tr><td>租屋整理</td><td>550</td><td>0</td><td>18.0</td><td></td><td></td><td></td><td>符合</td></tr>
+</tbody></table></section><a href="13.csv">完整 CSV（1 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s15">15　本期新出現的搜尋詞</h2>
+<section><table><thead><tr><th>查詢</th><th>曝光</th><th>點擊</th><th>平均排名</th><th>前曝光</th><th>增加</th><th>增幅百分比</th><th>狀態</th></tr></thead><tbody>
+<tr><td>衣物分類</td><td>350</td><td>20</td><td>23.0</td><td></td><td></td><td></td><td>符合</td></tr>
+</tbody></table></section><a href="15.csv">完整 CSV（1 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s16">16　搜尋曝光快速成長詞</h2>
+<section><table><thead><tr><th>查詢</th><th>曝光</th><th>點擊</th><th>平均排名</th><th>前曝光</th><th>增加</th><th>增幅百分比</th><th>狀態</th></tr></thead><tbody>
+<tr><td>收納教學</td><td>1200</td><td>80</td><td>12.0</td><td>700</td><td>500</td><td>71.429</td><td>符合</td></tr>
+</tbody></table></section><a href="16.csv">完整 CSV（1 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s27">27　文章核心詞排名監控</h2>
+<section><table><thead><tr><th>網址</th><th>查詢</th><th>各期排名</th><th>前期</th><th>本期</th><th>排名差</th><th>各期曝光</th><th>狀態</th><th>全站同詞排名</th></tr></thead><tbody>
+<tr><td>https://demo.example/blog/a</td><td>收納教學</td><td>9.0 → 12.0</td><td>9.0</td><td>12.0</td><td>3.0</td><td>600 → 600</td><td>可比較</td><td>9.0 → 12.0</td></tr>
+<tr><td>https://demo.example/shop/b</td><td>收納箱</td><td>5.0 → 6.0</td><td>5.0</td><td>6.0</td><td>1.0</td><td>600 → 600</td><td>可比較</td><td>6.0 → 6.0</td></tr>
+</tbody></table></section><a href="27.csv">完整 CSV（2 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s28">28　掉出前十名自動通知</h2>
+<section><table><thead><tr><th>網址</th><th>查詢</th><th>各期排名</th><th>前期</th><th>本期</th><th>排名差</th><th>各期曝光</th><th>狀態</th></tr></thead><tbody>
+<tr><td>https://demo.example/blog/a</td><td>收納教學</td><td>9.0 → 12.0</td><td>9.0</td><td>12.0</td><td>3.0</td><td>600 → 600</td><td>警報</td></tr>
+<tr><td>https://demo.example/shop/b</td><td>收納箱</td><td>5.0 → 6.0</td><td>5.0</td><td>6.0</td><td>1.0</td><td>600 → 600</td><td>未觸發</td></tr>
+</tbody></table></section><a href="28.csv">完整 CSV（2 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s29">29　排名持續下降偵測</h2>
+<section><table><thead><tr><th>網址</th><th>查詢</th><th>各期排名</th><th>前期</th><th>本期</th><th>排名差</th><th>各期曝光</th><th>狀態</th></tr></thead><tbody>
+<tr><td>https://demo.example/blog/a</td><td>收納教學</td><td>7.0 → 9.0 → 12.0</td><td>9.0</td><td>12.0</td><td>3.0</td><td>600 → 600 → 600</td><td>連續下降</td></tr>
+<tr><td>https://demo.example/shop/b</td><td>收納箱</td><td>7.0 → 5.0 → 6.0</td><td>5.0</td><td>6.0</td><td>1.0</td><td>600 → 600 → 600</td><td>未連降</td></tr>
+</tbody></table></section><a href="29.csv">完整 CSV（2 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s31">31　網站失效連結掃描器</h2>
+<section><table><thead><tr><th>來源</th><th>錨文字</th><th>位置</th><th>網址</th><th>首次回應</th><th>狀態</th><th>目的地</th><th>最終回應</th><th>錯誤</th><th>筆數</th></tr></thead><tbody>
+<tr><td>https://demo.example/</td><td>教學</td><td>nav</td><td>https://demo.example/blog/a</td><td>200</td><td>正常</td><td>https://demo.example/blog/a</td><td>200</td><td></td><td></td></tr>
+<tr><td>https://demo.example/blog/a</td><td>商品</td><td>article</td><td>https://demo.example/shop/b</td><td>200</td><td>正常</td><td>https://demo.example/shop/b</td><td>200</td><td></td><td></td></tr>
+<tr><td>https://demo.example/e</td><td>專題二</td><td>article</td><td>https://demo.example/f</td><td>200</td><td>正常</td><td>https://demo.example/f</td><td>200</td><td></td><td></td></tr>
+<tr><td>https://demo.example/f</td><td>專題一</td><td>article</td><td>https://demo.example/e</td><td>200</td><td>正常</td><td>https://demo.example/e</td><td>200</td><td></td><td></td></tr>
+<tr><td>https://demo.example/blog/a</td><td>舊活動</td><td>article</td><td>https://demo.example/missing</td><td>404</td><td>失效候選</td><td>https://demo.example/missing</td><td>404</td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td>小計</td><td></td><td>正常</td><td></td><td></td><td></td><td>4</td></tr>
+<tr><td></td><td></td><td></td><td>小計</td><td></td><td>失效候選</td><td></td><td></td><td></td><td>1</td></tr>
+</tbody></table></section><a href="31.csv">完整 CSV（7 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s33">33　Google 收錄狀態批次檢查</h2>
+<section><table><thead><tr><th>網址</th><th>判定</th><th>索引紀錄</th><th>上次抓取</th><th>標準網址</th><th>錯誤</th></tr></thead><tbody>
+<tr><td>https://demo.example/</td><td>PASS</td><td>已收錄</td><td>2026-09-19</td><td>https://demo.example/</td><td></td></tr>
+<tr><td>https://demo.example/blog/a</td><td>PASS</td><td>已收錄</td><td>2026-09-19</td><td>https://demo.example/blog/a</td><td></td></tr>
+<tr><td>https://demo.example/shop/b</td><td>PASS</td><td>已收錄</td><td>2026-09-19</td><td>https://demo.example/shop/b</td><td></td></tr>
+<tr><td>https://demo.example/blog/d</td><td>NEUTRAL</td><td>已發現，尚未建立索引</td><td></td><td></td><td></td></tr>
+<tr><td>https://demo.example/e</td><td>PASS</td><td>已收錄</td><td>2026-09-19</td><td>https://demo.example/e</td><td></td></tr>
+<tr><td>https://demo.example/f</td><td>PASS</td><td>已收錄</td><td>2026-09-19</td><td>https://demo.example/f</td><td></td></tr>
+</tbody></table></section><a href="33.csv">完整 CSV（6 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s34">34　Sitemap 健檢</h2>
+<section><table><thead><tr><th>來源</th><th>錨文字</th><th>位置</th><th>網址</th><th>首次回應</th><th>狀態</th><th>目的地</th><th>最終回應</th><th>錯誤</th><th>筆數</th></tr></thead><tbody>
+<tr><td></td><td></td><td></td><td>https://demo.example/</td><td>200</td><td>正常</td><td>https://demo.example/</td><td>200</td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td>https://demo.example/blog/a</td><td>200</td><td>正常</td><td>https://demo.example/blog/a</td><td>200</td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td>https://demo.example/shop/b</td><td>200</td><td>正常</td><td>https://demo.example/shop/b</td><td>200</td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td>https://demo.example/blog/d</td><td>200</td><td>正常</td><td>https://demo.example/blog/d</td><td>200</td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td>https://demo.example/e</td><td>200</td><td>正常</td><td>https://demo.example/e</td><td>200</td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td>https://demo.example/f</td><td>200</td><td>正常</td><td>https://demo.example/f</td><td>200</td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td>小計</td><td></td><td>正常</td><td></td><td></td><td></td><td>6</td></tr>
+</tbody></table></section><a href="34.csv">完整 CSV（7 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s37">37　JavaScript 渲染差異檢查</h2>
+<section><table><thead><tr><th>網址</th><th>原標題</th><th>渲染標題</th><th>原字數</th><th>渲染字數</th><th>文字改變</th><th>新增</th><th>移除</th></tr></thead><tbody>
+<tr><td>https://demo.example/</td><td>首頁</td><td>首頁</td><td>2</td><td>5</td><td>True</td><td>https://demo.example/blog/a</td><td></td></tr>
+</tbody></table></section><a href="37.csv">完整 CSV（1 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s38">38　孤兒頁面搜尋器</h2>
+<section><table><thead><tr><th>網址</th><th>連入來源頁數</th><th>正文來源頁數</th><th>首頁距離</th><th>首頁可達</th><th>狀態</th><th>來源</th></tr></thead><tbody>
+<tr><td>https://demo.example/</td><td>0</td><td>0</td><td>0</td><td>是</td><td>首頁</td><td></td></tr>
+<tr><td>https://demo.example/blog/a</td><td>1</td><td>0</td><td>1</td><td>是</td><td>僅模板</td><td>https://demo.example/</td></tr>
+<tr><td>https://demo.example/shop/b</td><td>1</td><td>1</td><td>2</td><td>是</td><td>可抵達</td><td>https://demo.example/blog/a</td></tr>
+<tr><td>https://demo.example/blog/d</td><td>0</td><td>0</td><td>未抵達</td><td>否</td><td>零連入候選</td><td></td></tr>
+<tr><td>https://demo.example/e</td><td>1</td><td>1</td><td>未抵達</td><td>否</td><td>首頁走不到</td><td>https://demo.example/f</td></tr>
+<tr><td>https://demo.example/f</td><td>1</td><td>1</td><td>未抵達</td><td>否</td><td>首頁走不到</td><td>https://demo.example/e</td></tr>
+</tbody></table></section><a href="38.csv">完整 CSV（6 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s45">45　SEO 標題與摘要批次健檢</h2>
+<section><table><thead><tr><th>網址</th><th>欄位</th><th>內容</th><th>字數</th><th>狀態</th></tr></thead><tbody>
+<tr><td>https://demo.example/</td><td>title</td><td>首頁</td><td>2</td><td>通過</td></tr>
+<tr><td>https://demo.example/blog/a</td><td>title</td><td>教學</td><td>2</td><td>重複</td></tr>
+<tr><td>https://demo.example/shop/b</td><td>title</td><td>商品</td><td>2</td><td>通過</td></tr>
+<tr><td>https://demo.example/blog/d</td><td>title</td><td>教學</td><td>2</td><td>重複</td></tr>
+<tr><td>https://demo.example/e</td><td>title</td><td>專題一</td><td>3</td><td>通過</td></tr>
+<tr><td>https://demo.example/f</td><td>title</td><td>專題二</td><td>3</td><td>通過</td></tr>
+<tr><td>https://demo.example/</td><td>description</td><td>說明0</td><td>3</td><td>通過</td></tr>
+<tr><td>https://demo.example/blog/a</td><td>description</td><td>說明1</td><td>3</td><td>通過</td></tr>
+<tr><td>https://demo.example/shop/b</td><td>description</td><td>說明2</td><td>3</td><td>通過</td></tr>
+<tr><td>https://demo.example/blog/d</td><td>description</td><td></td><td>0</td><td>缺漏</td></tr>
+<tr><td>https://demo.example/e</td><td>description</td><td>說明4</td><td>3</td><td>通過</td></tr>
+<tr><td>https://demo.example/f</td><td>description</td><td>說明5</td><td>3</td><td>通過</td></tr>
+</tbody></table></section><a href="45.csv">完整 CSV（12 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>
+<h2 id="s48">48　Google AI 搜尋流量追蹤</h2>
+<section><table><thead><tr><th>範圍</th><th>期間</th><th>曝光</th><th>點擊</th><th>點擊率百分比</th></tr></thead><tbody>
+<tr><td>generativeAi</td><td>before</td><td>1000</td><td>10</td><td>1.0</td></tr>
+<tr><td>generativeAi</td><td>after</td><td>800</td><td>16</td><td>2.0</td></tr>
+</tbody></table></section><a href="48.csv">完整 CSV（2 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>

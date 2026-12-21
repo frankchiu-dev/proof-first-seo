@@ -1,0 +1,8 @@
+﻿網址,分類,點擊,發布日,命中,期間上線天數,頁數
+https://demo.example/blog/a,舊文,140,2025-11-12,,7,
+https://demo.example/,日期不明,95,,,不明,
+https://demo.example/shop/b,日期不明,90,,,不明,
+https://demo.example/blog/d,新文,25,2026-09-02,,7,
+小計,舊文,140,,,,1
+小計,日期不明,185,,,,2
+小計,新文,25,,,,1

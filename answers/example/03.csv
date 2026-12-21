@@ -1,0 +1,5 @@
+﻿網址,前期,本期,跌幅百分比,狀態
+https://demo.example/,100,95,5.0,未觸發
+https://demo.example/blog/a,200,140,30.0,警報
+https://demo.example/blog/d,30,25,16.667,未觸發
+https://demo.example/shop/b,70,90,-28.571,未觸發

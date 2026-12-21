@@ -1,0 +1,8 @@
+﻿來源,錨文字,位置,網址,首次回應,狀態,目的地,最終回應,錯誤,筆數
+https://demo.example/,教學,nav,https://demo.example/blog/a,200,正常,https://demo.example/blog/a,200,,
+https://demo.example/blog/a,商品,article,https://demo.example/shop/b,200,正常,https://demo.example/shop/b,200,,
+https://demo.example/e,專題二,article,https://demo.example/f,200,正常,https://demo.example/f,200,,
+https://demo.example/f,專題一,article,https://demo.example/e,200,正常,https://demo.example/e,200,,
+https://demo.example/blog/a,舊活動,article,https://demo.example/missing,404,失效候選,https://demo.example/missing,404,,
+,,,小計,,正常,,,,4
+,,,小計,,失效候選,,,,1
