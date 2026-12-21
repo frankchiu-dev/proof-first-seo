@@ -1,4 +1,4 @@
-"""SEO Agent Starter Kit. Offline analysis; no network access."""
+"""Proof-First SEO. Offline analysis; no network access."""
 import checks,evidence
 import argparse,csv,json,html,math,sys,re,hashlib,os
 from pathlib import Path
@@ -210,7 +210,7 @@ def export(out,c,results,excel,log,partial):
  tables={**results,**{'partial_'+n:v for n,v in partial.items()}}
  titles={**TITLES,**{'partial_'+n:'部分成果 · '+TITLES[n] for n in partial}}
  esc=lambda v:html.escape(str(v))
- parts=['''<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEO 檢測結果</title><style>body{overflow-wrap:anywhere;font:16px/1.6 system-ui,sans-serif;margin:3vw;color:#122757}section{overflow:auto;max-height:65vh}table{border-collapse:collapse;width:100%}td,th{padding:9px 12px;border-bottom:1px solid #dae6ef;text-align:left;white-space:nowrap}th{position:sticky;top:0;background:#122757;color:white}tr:nth-child(even){background:#edf7fc}a{color:#125783;display:inline-block;margin:5px 12px 5px 0}h2{border-left:5px solid #2ea9df;padding-left:12px}pre{white-space:pre-wrap}</style><h1>SEO Agent 檢測結果</h1>''',
+ parts=['''<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Proof-First SEO 檢測結果</title><style>body{overflow-wrap:anywhere;font:16px/1.6 system-ui,sans-serif;margin:3vw;color:#122757}section{overflow:auto;max-height:65vh}table{border-collapse:collapse;width:100%}td,th{padding:9px 12px;border-bottom:1px solid #dae6ef;text-align:left;white-space:nowrap}th{position:sticky;top:0;background:#122757;color:white}tr:nth-child(even){background:#edf7fc}a{color:#125783;display:inline-block;margin:5px 12px 5px 0}h2{border-left:5px solid #2ea9df;padding-left:12px}pre{white-space:pre-wrap}</style><h1>Proof-First SEO 檢測結果</h1>''',
  '<p>'+esc(c.get('property',''))+'　'+esc(c.get('periods',[]))+'</p><p>比較只涵蓋輸入明細。缺列不補零，網站結果只涵蓋取得的頁面。排名差為本期減前期，正值表示退步。百分比欄的 2 代表 2%。</p>',
  '<details><summary>輸入條件與資料限制</summary><pre>'+esc(json.dumps(c,ensure_ascii=False,indent=2))+'</pre></details>']
  if c.get('warnings') or c.get('coverage'):

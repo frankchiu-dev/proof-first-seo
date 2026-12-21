@@ -1,8 +1,10 @@
-# SEO Agent Starter Kit
+# Proof-First SEO
+
+**有資料就驗證，缺資料就說明，能做的繼續做。**
 
 白話文商學院《超越通用 AI：打造真正有效的 SEO 工作流》實作工具包。
 
-**資料不齊，也把能驗證的部分做完。** 每項檢測都要交代目前能確認什麼、哪個判斷缺證據，以及補哪份資料就能繼續。
+每項檢測都要交代目前能確認什麼、哪個判斷缺證據，以及補哪份資料就能繼續。
 
 - 只有 Sitemap 時，第 38 項整理網址、去重並列出次數。有部分內連表時，加列已找到的來源頁。沒看到連入的網址仍待查。
 - 只有本期排名時，第 28 項列出查詢、網址、平均排名與曝光。補上同條件的前期資料後，才判斷是否掉出前十。
@@ -18,7 +20,7 @@
 
 用 10 組 Agent Skills 做 52 項 SEO 檢測。從搜尋點擊、關鍵字排名到孤島頁面，每項都附可重算的練習資料與標準答案。支援 Codex、Claude Code，也有可個別上傳的 Claude Skill 壓縮檔。
 
-**[下載整套 ZIP](https://github.com/frankchiu-dev/seo-agent-starter-kit/archive/refs/heads/main.zip)** · [52 組中文指令](52_檢測指令.txt) · [資料格式](資料欄位.md) · [安裝與連線](04_操作指令.md)
+**[下載整套 ZIP](https://github.com/frankchiu-dev/proof-first-seo/archive/refs/heads/main.zip)** · [52 組中文指令](52_檢測指令.txt) · [資料格式](資料欄位.md) · [安裝與連線](04_操作指令.md)
 
 ## 第一次練習
 
