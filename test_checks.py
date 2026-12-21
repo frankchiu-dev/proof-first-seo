@@ -37,7 +37,7 @@ class Tests(unittest.TestCase):
                     p.write_bytes(src)
                     self.assertNotIn(n, rows)
                     self.assertIn(p.name, log[n]['證據與缺口'])
-                    self.assertEqual(log[n]['執行'], '停止')
+                    self.assertIn(log[n]['執行'], ('待補件','部分完成'))
 
     def test_independent(self):
         for key in ('not_connected', 'denied', 'failed', 'partial'):
@@ -69,6 +69,44 @@ class Tests(unittest.TestCase):
         rows, log = self.assess('38', '65', '66', '73', '70')
         self.assertEqual(set(rows), {'70'})
         self.assertEqual(rows['70'][0]['最終'], '404')
+
+    def test_continue(self):
+        import subprocess
+        import sys
+        for name in ['links','before_pairs']:
+            (self.d / (name+'.csv')).unlink()
+        out=self.d.parent/'report'
+        cmd=[sys.executable,str(run.ROOT/'run.py'),'--data',str(self.d),'--out',str(out),'--only','38,28,13','--watch',str(self.d.parent/'seen')]
+        r=subprocess.run(cmd,capture_output=True,text=True)
+        self.assertEqual(r.returncode,2,r.stderr)
+        parts=json.loads((out/'partial.json').read_text(encoding='utf8'))
+        self.assertEqual(len(parts['38']),6)
+        self.assertEqual([x['平均排名'] for x in parts['28'] if '平均排名' in x],[12,6])
+        self.assertFalse(any('零連入' in str(x) or '警報' in str(x) for x in parts.values()))
+        self.assertEqual(set(json.loads((out/'results.json').read_text(encoding='utf8'))),{'13'})
+        self.assertFalse(list((self.d.parent/'seen').glob('*.json')))
+        self.assertIn('source,target',(out/'required_38.csv').read_text(encoding='utf-8-sig'))
+        self.assertIn('partial_28.csv',(out/'report.html').read_text(encoding='utf8'))
+
+    def test_keep_comparable_dimensions(self):
+        (self.d/'after_query.csv').unlink()
+        for same in [True, False]:
+            if not same:
+                self.c['device']='MOBILE'
+            parts={}
+            with contextlib.redirect_stdout(io.StringIO()):
+                evidence.assess(self.d,self.c,['01'],run.TITLES,run.read,run.run,partial=parts)
+            diff={r['對象']:r['差額'] for r in parts['01'] if r.get('維度')=='device'}
+            self.assertEqual(diff,{'DESKTOP':-40,'MOBILE':-10} if same else {})
+
+    def test_unavailable(self):
+        for state in ['partial','denied','failed','not_connected']:
+            (self.d/'sources.json').write_text(json.dumps({'links':state}),encoding='utf8')
+            parts={}
+            with contextlib.redirect_stdout(io.StringIO()):
+                _,log=evidence.assess(self.d,self.c,['38'],run.TITLES,run.read,run.run,partial=parts)
+            self.assertEqual(log['38']['執行'],'部分完成')
+            self.assertEqual(any(r['來源']=='links.csv' for r in parts['38']),state=='partial')
 
     def test_archives(self):
         for key in run.GROUPS:

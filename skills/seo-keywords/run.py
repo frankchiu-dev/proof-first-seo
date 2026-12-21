@@ -206,7 +206,9 @@ def run(d,c,n,omit_extra=False):
 
 def safe(x):
  return "'"+x if isinstance(x,str) and x.lstrip().startswith(('=','+','-','@','\t','\r')) else x
-def export(out,c,results,excel,log):
+def export(out,c,results,excel,log,partial):
+ tables={**results,**{'partial_'+n:v for n,v in partial.items()}}
+ titles={**TITLES,**{'partial_'+n:'部分成果 · '+TITLES[n] for n in partial}}
  esc=lambda v:html.escape(str(v))
  parts=['''<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEO 檢測結果</title><style>body{font:16px/1.6 system-ui,sans-serif;margin:3vw;color:#122757}section{overflow:auto;max-height:65vh}table{border-collapse:collapse;width:100%}td,th{padding:9px 12px;border-bottom:1px solid #dae6ef;text-align:left;white-space:nowrap}th{position:sticky;top:0;background:#122757;color:white}tr:nth-child(even){background:#edf7fc}a{color:#125783;display:inline-block;margin:5px 12px 5px 0}h2{border-left:5px solid #2ea9df;padding-left:12px}pre{white-space:pre-wrap}</style><h1>SEO Agent 檢測結果</h1>''',
  '<p>'+esc(c.get('property',''))+'　'+esc(c.get('periods',[]))+'</p><p>比較只涵蓋輸入明細。缺列不補零，網站結果只涵蓋取得的頁面。排名差為本期減前期，正值表示退步。百分比欄的 2 代表 2%。</p>',
@@ -216,9 +218,19 @@ def export(out,c,results,excel,log):
  info=['<h2>資料檢查</h2><a href="evidence.csv">完整檢查紀錄 CSV</a>']
  for n,r in log.items():
   if r['執行']!='已計算':
-   info.append('<details open><summary><b>'+esc(n+' '+r['檢測']+' ｜ '+r['執行']+' · '+r['狀態'])+'</b></summary>'+''.join('<div>'+esc(k)+'　'+esc(r[k])+'</div>' for k in ('已取得','證據與缺口','不能回答','補齊方式'))+'</details>')
+   info.append('<details open><summary><b>'+esc(n+' '+r['檢測']+' ｜ '+r['執行']+' · '+r['狀態'])+'</b></summary>'+''.join('<div>'+esc(k)+'　'+esc(r[k])+'</div>' for k in ('本次成果','已取得','證據與缺口','不能回答','補齊方式'))+'</details>')
+   if n not in results:
+    name='required_'+n+'.csv'
+    with (out/name).open('x',encoding='utf-8-sig',newline='') as f:
+     w=csv.writer(f);w.writerow(['完整檢測輸入','範例欄位（依檢測使用）'])
+     w.writerow(['config.json','請依資料欄位.md 使用實際設定'])
+     for k in checks.needs(n)+(['scope'] if n in ('03','15','28','29') else []):
+      with (ROOT/'demo'/(k+'.csv')).open(encoding='utf-8-sig') as src:
+       w.writerow([k+'.csv',src.readline().strip()])
+    info.append('<a href="'+name+'">'+n+' 完整輸入與欄位</a>')
+    if n in partial:info.append('<a href="#spartial_'+n+'">'+n+' 查看已整理的資料</a>')
  parts[1:1]=info
- parts+=['<a href="#s'+n+'">'+n+' '+esc(TITLES[n])+'</a>' for n in results]
+ parts+=['<a href="#s'+n+'">'+n+' '+esc(titles[n])+'</a>' for n in tables]
  if excel:
   import openpyxl as xl
   from openpyxl.styles import PatternFill,Font
@@ -232,9 +244,9 @@ def export(out,c,results,excel,log):
   guard=book.create_sheet('資料檢查');guard.append(list(records_log[0]))
   for rec in records_log:guard.append([safe(v) for v in rec.values()])
   guard.freeze_panes='C2'
-  for j,w in enumerate([9,34,16,12,55,65,48,65],1):guard.column_dimensions[col(j)].width=w
- for n,records in results.items():
-  parts+=['<h2 id="s'+n+'">'+n+'　'+esc(TITLES[n])+'</h2>']
+  for j,w in enumerate([9,34,16,14,55,65,48,44,65],1):guard.column_dimensions[col(j)].width=w
+ for n,records in tables.items():
+  parts+=['<h2 id="s'+n+'">'+n+'　'+esc(titles[n])+'</h2>']
   a=records or [{'結果':'未找到符合條件的列，請對照輸入範圍'}];keys=list(dict.fromkeys(k for r in a for k in r))
   values=[[safe(r.get(k,'')) for k in keys] for r in a]
   with (out/(n+'.csv')).open('w',encoding='utf-8-sig',newline='') as f:
@@ -243,7 +255,7 @@ def export(out,c,results,excel,log):
   for row in values[:500]:parts+=['<tr>'+''.join('<td>'+esc(v)+'</td>' for v in row)+'</tr>']
   parts+=['</tbody></table></section><a href="'+n+'.csv">完整 CSV（'+str(len(records))+' 列，網頁最多顯示 500 列）</a> <a href="#">回目錄</a>']
   if excel:
-   ws=book.create_sheet(n+' '+TITLES[n][:24]);ws.append(keys)
+   ws=book.create_sheet((n+' '+titles[n])[:31]);ws.append(keys)
    for j,row in enumerate(values,2):
     ws.append(row)
     for label,x,y,op in [('差額','前期','本期','-'),('排名差','前期','本期','-'),('增加','前曝光','曝光','-'),('點擊率百分比','曝光','點擊','/'),('跌幅百分比','前期','本期','drop'),('增幅百分比','前曝光','增加','/'),('占比百分比','清單總計','點擊','/'),('前CTR百分比','前曝光','前期','/'),('後CTR百分比','後曝光','本期','/')]:
@@ -272,9 +284,10 @@ def main():
  check(ns and set(ns)<=set(TITLES),'--only 請用兩位編號或群組代號')
  if not a.verify and d.resolve()!= (ROOT/'demo').resolve() and cfg.get('property')=='https://demo.example/':
   print('目前使用練習網站設定，請勿當作正式成效。')
- results,log=evidence.assess(d,cfg,list(dict.fromkeys(ns)),TITLES,read,run,err)
+ partial={}
+ results,log=evidence.assess(d,cfg,list(dict.fromkeys(ns)),TITLES,read,run,err,partial)
  stopped=set(ns)-results.keys()
- if stopped:print('未完成項目',','.join(sorted(stopped)),'；無法繼續提供這些項目的結論。',flush=True)
+ if stopped:print('未完成項目',','.join(sorted(stopped)),'完整判斷仍需補件，請查看已完成的部分與欄位清單。',flush=True)
  if a.verify:
   expected=json.loads((ROOT/'answers'/'expected.json').read_text(encoding='utf-8-sig'))
   for n in results:check(results[n]==expected[n],'範例答案不符 '+n)
@@ -282,7 +295,8 @@ def main():
  out=a.out or Path.cwd()/('report_'+datetime.now().strftime('%Y%m%d_%H%M%S_%f'))
  out.mkdir(parents=True,exist_ok=False)
  (out/'evidence.json').write_text(json.dumps(log,ensure_ascii=False,indent=2),encoding='utf8')
- export(out,cfg,results,a.xlsx,log)
+ if partial:(out/'partial.json').write_text(json.dumps(partial,ensure_ascii=False,indent=2),encoding='utf8')
+ export(out,cfg,results,a.xlsx,log,partial)
  sources={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in d.iterdir() if p.is_file() and p.name in {'config.json','sources.json','scope.csv','before_pairs.csv','after_pairs.csv','before_query.csv','after_query.csv'}|{f+'.csv' for n in ns for f in checks.needs(n)}} if d.is_dir() else {}
  (out/'inputs.json').write_text(json.dumps({'config':cfg,'files':sources},ensure_ascii=False,indent=2),encoding='utf8')
  if a.watch:
@@ -299,7 +313,7 @@ def main():
   if any(log[k]['執行']!='已計算' for k in log if k in ['03','28']):note='部分監測未能確認，請查看 evidence.csv。\n'+'\n'.join(alerts)
   (out/'alerts.txt').write_text(note,encoding='utf8');print(note)
  print('資料檢查紀錄', (out/'evidence.csv').resolve())
- print('已計算',len(results),'項，停止',len(stopped),'項', (out/'report.html').resolve())
+ print('已計算',len(results),'項，部分完成',len(partial),'項，待補件',len(stopped)-len(partial),'項', (out/'report.html').resolve())
  if stopped:sys.exit(2)
 if __name__=='__main__':
  try:main()

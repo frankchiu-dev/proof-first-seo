@@ -15,7 +15,71 @@ def advice(n):
  return '核對 GSC 資源、完整期間、國家及裝置，按資料欄位.md 匯出缺表。'
 def notice(n,tag):
  return {'工具未連接':'啟用對應連接器，或提供同範圍手動匯出。','權限不足':'請站主管理員開放指定資源的唯讀權限。','查詢失敗':'核對原始錯誤碼與配額，確認成功後重取。'}.get(tag,'')+advice(n)
-def assess(d,c,ids,titles,read,run,config_error=''):
+def comparable(n,d,c,found,read,meta):
+ if n not in ('01','05') or meta.get('scope','ok')!='ok' or not c.get('final'):return []
+ try:
+  warnings=[]
+  cond(c,read,d,n,warnings)
+  if warnings:return []
+ except (ValueError,OSError,KeyError,IndexError,TypeError,csv.Error):return []
+ rows=[]
+ for dim in (['total','device','page','query'] if n=='01' else ['total','country']):
+  keys=['before_'+dim,'after_'+dim]
+  if not all(k+'.csv' in found and meta.get(k,'ok')=='ok' for k in keys):continue
+  try:
+   tables=[]
+   for k in keys:
+    data=read(d,k,'clicks' if dim=='total' else dim+' clicks')
+    table={r.get(dim,'報表總計'):r['clicks'] for r in data}
+    require(len(table)==len(data) and all(table),'配對鍵不足')
+    tables.append(table)
+   a,b=tables
+   for item in sorted(a.keys() & b.keys()):
+    rows.append(dict(來源='、'.join(k+'.csv' for k in keys),項目='已核對兩期點擊，勿跨維度加總',維度=dim,對象=item,前期=a[item],本期=b[item],差額=b[item]-a[item]))
+  except (ValueError,OSError,KeyError,IndexError,TypeError,csv.Error):continue
+ return rows
+
+def available(d,found,read):
+ """Keep each observation tied to its own file. Never join incompatible periods."""
+ from urllib.parse import urldefrag
+ rows=[]
+ for file in found:
+  key=file[:-4]
+  try:
+   if key=='urls':
+    counts=Counter(r['page'] for r in read(d,key,'page') if r['page'])
+    rows.extend(dict(來源=file,項目='網址清單去重',網址=u,出現次數=v) for u,v in counts.items())
+   elif key=='links':
+    sources={}
+    for r in read(d,key,'source target'):
+     a,b=(urldefrag(r[k])[0] for k in ('source','target'))
+     if a and b and a!=b:sources.setdefault(b,set()).add(a)
+    rows.extend(dict(來源=file,項目='已觀察到的連入',網址=u,可見來源頁數=len(v),來源頁=' | '.join(sorted(v))) for u,v in sources.items())
+   elif key.endswith(('_page','_pairs','_query','_device','_country','_total','_ai')) or key in ('daily','daily_pairs'):
+    for j,r in enumerate(read(d,key,raw=True),2):
+     fields={k:r[k] for k in ['date','page','query','country','device'] if r.get(k)}
+     metrics={}
+     for k in ('position','clicks','impressions'):
+      try:
+       v=float(r.get(k,''))
+       if k=='position' and 1<=v<float('inf'):metrics['平均排名']=v
+       elif k!='position' and v>=0 and v.is_integer():metrics[{'clicks':'點擊','impressions':'曝光'}[k]]=int(v)
+      except (ValueError,OverflowError):continue
+     if metrics:rows.append(dict(來源=file,項目='單表原值，未跨期比較',列號=j,**fields,**metrics))
+   elif key=='targets':
+    rows.extend(dict(來源=file,項目='指定監測清單',網址=r['page'],查詢=r['query']) for r in read(d,key,'page query') if r['page'] and r['query'])
+   else:
+    data=read(d,key,raw=True)
+    if data:
+     for k in data[0]:
+      filled=sum(bool(r[k]) for r in data)
+      rows.append(dict(來源=file,項目='欄位完整度',欄位=k,總列數=len(data),非空列數=filled,空白列數=len(data)-filled))
+  except (ValueError,OSError,csv.Error,KeyError,IndexError,TypeError):
+   continue
+ return rows
+
+def assess(d,c,ids,titles,read,run,config_error='',partial=None):
+ if partial is None:partial={}
  reports={};log={};meta={}
  try:
   if (d/'sources.json').exists():meta=json.loads((d/'sources.json').read_text(encoding='utf-8-sig'))
@@ -58,7 +122,7 @@ def assess(d,c,ids,titles,read,run,config_error=''):
     problems.append(('資料不完整','缺少 scope.csv，無法核對前後期條件'))
    else:warning.append('依 config.json 計算，未獨立核實匯出條件')
   planned[n]=found,warning,problems
-  if problems:print(n,'停止，無法判定'+titles[n], '；'.join(i[1] for i in problems),notice(n,problems[0][0]),flush=True)
+  if problems:print(n,'缺少完整證據，繼續整理可核對資料 '+titles[n], '；'.join(i[1] for i in problems),notice(n,problems[0][0]),flush=True)
   elif warning:print(n,'資料限制','；'.join(warning),flush=True)
  for n,(found,warning,problems) in planned.items():
   pre_notified=bool(problems)
@@ -91,8 +155,17 @@ def assess(d,c,ids,titles,read,run,config_error=''):
   obs='；'.join([x[1] for x in problems]+warning) or ('已回傳的符合列點擊均為 0' if state=='已查為零' else '所需表與必要欄位已讀取')
   boundary='不能判定「'+titles[n]+'」' if problems else '只反映所列資料，不推論原因、未回傳的數值或改稿必要性'
   boundary+='。'+{'38':'地圖只列網址，無法證明哪些頁有連入。','01':'點擊差只能定位變化，無法證實原因。','48':'無法由一般搜尋估出 AI 點擊或引用位置。','59':'同詞不同頁的增減不能證明點擊搬家。','80':'前後差異不能證明由這次修改造成。'}.get(n,SPEC[n][2] if n in SPEC else '')
-  if problems:boundary+='（此項停止，其他項目另行核對）'
-  record={'編號':n,'檢測':titles[n],'狀態':state,'執行':'停止' if problems else '限縮' if warning else '已計算','已取得':'、'.join(found) or '無可用表','證據與缺口':obs,'不能回答':boundary,'補齊方式':notice(n,state) if warning or problems else '保留原始輸入可重算'}
+  progress='已核對可用範圍' if not problems else '提供補件欄位'
+  if problems:
+   if not (d/'INCOMPLETE').exists() and not config_error.startswith('來源設定無效'):
+    subset=comparable(n,d,c,found,read,meta)+available(d,found,read)
+    if subset:
+     partial[n]=subset
+     progress=f'已整理 {len(subset)} 列可核對資料，見 partial_{n}.csv'
+   if n not in partial:
+    progress='已列補件欄位，見 required_'+n+'.csv'
+   print(n,progress,flush=True)
+  record={'編號':n,'檢測':titles[n],'狀態':state,'執行':'部分完成' if n in partial else '待補件' if problems else '限縮' if warning else '已計算','已取得':'、'.join(found) or '無可用表','證據與缺口':obs,'不能回答':boundary,'本次成果':progress,'補齊方式':notice(n,state) if warning or problems else '保留原始輸入可重算'}
   log[n]=record
   if (warning or problems) and not pre_notified:print(n,record['執行'],state,obs,boundary,record['補齊方式'],flush=True)
  return reports,log
